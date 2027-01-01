@@ -1,0 +1,199 @@
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+  padding-block: 0.65rem;
+  background: rgba(255, 249, 245, 0.84);
+  backdrop-filter: blur(12px);
+  border-block-end: 1.5px dashed rgba(48, 34, 31, 0.14);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 249, 245, 0.94);
+  border-block-end-color: rgba(48, 34, 31, 0.24);
+  box-shadow: 0 10px 26px -14px rgba(48, 34, 31, 0.16);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-inline-size: var(--container-max);
+  min-block-size: 3.35rem;
+  margin-inline: auto;
+}
+
+/* Brand */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  background: var(--peach);
+  border: var(--border-ink);
+  border-radius: 0.85rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-4deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .brand-link:hover .brand-badge {
+    transform: rotate(6deg) scale(1.06);
+  }
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-tag {
+  font-family: var(--font-note);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--coral-ink);
+}
+
+/* Navigation */
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.65rem;
+  padding: 0.45rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--peach);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.4rem;
+  padding: 0.42rem 0.88rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nav-dot {
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .nav-link:hover {
+    background: var(--peach);
+    border-color: rgba(48, 34, 31, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+.nav-link.is-active {
+  font-weight: 700;
+  background: var(--peach);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nav-link.is-active .nav-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Mobile dropdown drawer */
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-list {
+    position: absolute;
+    inset-block-start: calc(100% + 0.65rem);
+    inset-inline-end: 0;
+    z-index: 120;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    inline-size: min(17.5rem, calc(100dvw - 1.5rem));
+    padding: 0.8rem;
+    background: var(--bg-cream);
+    border: var(--border-ink);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-sticker);
+  }
+
+  .nav-list.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    inline-size: 100%;
+    padding: 0.65rem 0.95rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .brand-badge,
+  .nav-link,
+  .nav-dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,127 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--peach);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.preloader-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.35rem);
+}
+
+/* White rounded speech bubble with downward pointer */
+.preloader-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.35rem 0.5rem;
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px -8px rgba(48, 34, 31, 0.12);
+}
+
+.preloader-bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -0.42rem;
+  inset-inline-start: 50%;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  background: #FFFFFF;
+  border-radius: 0.18rem;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.preloader-bubble-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-note);
+  font-size: clamp(1.55rem, 1.3rem + 0.95vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+/* Circular profile photograph with 7px white border */
+.preloader-avatar-frame {
+  position: relative;
+  inline-size: clamp(7.75rem, 6.8rem + 3.2vw, 10.25rem);
+  block-size: clamp(7.75rem, 6.8rem + 3.2vw, 10.25rem);
+  border-radius: 50%;
+  border: 7px solid #FFFFFF;
+  background: var(--bg-cream);
+  box-shadow: 0 16px 36px -12px rgba(48, 34, 31, 0.16);
+  overflow: hidden;
+}
+
+.preloader-avatar-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Clean placeholder inside the circular frame when portrait isn't added yet */
+.preloader-avatar-placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--bg-cream);
+}
+
+.preloader-avatar-placeholder svg {
+  inline-size: 76%;
+  block-size: 76%;
+}
+
+.preloader-placeholder-label {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  padding: 0.1rem 0.55rem;
+  font-family: var(--font-note);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--coral-ink);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+}
+
+/* Slim white loading bar with coral fill */
+.preloader-bar-track {
+  inline-size: min(220px, 64dvw);
+  block-size: 7px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 4px 12px -4px rgba(48, 34, 31, 0.08);
+}
+
+.preloader-bar-fill {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader-bar-fill {
+    will-change: auto;
+  }
+}

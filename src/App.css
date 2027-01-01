@@ -1,184 +1,145 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* Shared scrapbook layout & decorative primitives */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
+.section-shell {
   position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  padding-block: clamp(4.25rem, 3rem + 4.5vw, 7rem);
+  padding-inline: clamp(1rem, 3vw, 2.25rem);
+  scroll-margin-top: calc(var(--nav-height) + 0.5rem);
 }
 
-#center {
+.section-inner {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+}
+
+.section-header {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-block-end: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-note);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  background: var(--peach);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.section-title {
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.section-subtitle {
+  max-inline-size: 56ch;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  color: var(--ink-muted);
+}
+
+.hand-note {
+  font-family: var(--font-note);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--coral-ink);
+  line-height: 1.2;
+}
+
+/* Tactile scrapbook button */
+.scrap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 2.85rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sticker-sm);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.scrap-btn--coral {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.scrap-btn--peach {
+  background: var(--peach);
+  color: var(--ink);
+}
+
+.scrap-btn--paper {
+  background: var(--paper-white);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .scrap-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
   }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.scrap-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+/* Masking / washi tape strip */
+.washi-tape {
   position: relative;
-  width: 100%;
+  display: inline-block;
+  inline-size: 4.75rem;
+  block-size: 1.35rem;
+  background: rgba(252, 231, 178, 0.9);
+  border-inline: 1px dashed rgba(48, 34, 31, 0.28);
+  box-shadow: 0 2px 5px rgba(48, 34, 31, 0.12);
+  pointer-events: none;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.washi-tape--coral {
+  background: rgba(255, 164, 145, 0.78);
+}
+
+.washi-tape--peach {
+  background: rgba(255, 229, 217, 0.9);
+}
+
+/* Decorative section squiggle divider */
+.section-divider {
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrap-btn {
+    transition: background-color 0.15s ease;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+  .scrap-btn:hover,
+  .scrap-btn:active {
+    transform: none;
+    box-shadow: var(--shadow-sticker-sm);
   }
 }

@@ -1,0 +1,439 @@
+.contact-section {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-cream) 0%,
+    #FFF0E8 4.5rem,
+    #FFF0E8 100%
+  );
+  padding-block: clamp(4rem, 3rem + 4vw, 6.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Large Floating Coral Contact Container */
+.contact-coral-card {
+  position: relative;
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(3.25rem, 2.25rem + 4.5vw, 5.75rem) clamp(1.5rem, 1.25rem + 3.5vw, 4.5rem);
+  background: #FF7F66;
+  border-radius: clamp(28px, 18px + 3vw, 56px);
+  box-shadow:
+    0 28px 64px -14px rgba(255, 127, 102, 0.45),
+    0 12px 30px -10px rgba(255, 127, 102, 0.28);
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  inline-size: 100%;
+  max-inline-size: 54rem;
+}
+
+/* Translucent Pill Badge */
+.contact-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.36rem 1.05rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+/* Decorative "say hi! 👋" Speech Bubble at top-right of card */
+.say-hi-anchor {
+  position: absolute;
+  inset-block-start: clamp(1.4rem, 2.4vw, 2.35rem);
+  inset-inline-end: clamp(1.5rem, 3.2vw, 3rem);
+  z-index: 3;
+}
+
+.say-hi-float {
+  will-change: transform;
+}
+
+.say-hi-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 1.15rem 0.48rem;
+  font-family: var(--font-note);
+  font-size: clamp(1.42rem, 1.2rem + 0.55vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #252525;
+  background: #FFFCF7;
+  border-radius: 1.25rem;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 10px 22px rgba(48, 34, 31, 0.14));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .say-hi-bubble:hover {
+    transform: rotate(0deg) scale(1.07);
+  }
+}
+
+.say-hi-hand {
+  display: inline-block;
+  will-change: transform;
+}
+
+.say-hi-tail {
+  position: absolute;
+  inset-block-end: -0.58rem;
+  inset-inline-end: 1.05rem;
+  pointer-events: none;
+}
+
+/* Main Heading */
+.contact-heading {
+  margin-block-start: 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 1.7rem + 4vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #FFFDFB;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .contact-heading {
+    white-space: nowrap;
+  }
+}
+
+/* Description Paragraph */
+.contact-description {
+  margin-block-start: 1.35rem;
+  max-inline-size: 675px;
+  font-size: clamp(1.04rem, 0.98rem + 0.22vw, 1.15rem);
+  line-height: 1.65;
+  color: rgba(255, 250, 246, 0.94);
+  text-align: center;
+}
+
+/* Email Address & Copy Pill */
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem 1rem;
+  margin-block-start: 2.1rem;
+  max-inline-size: 100%;
+}
+
+.contact-email-link {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.18rem, 0.95rem + 1.15vw, 1.92rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  padding-block-end: 0.22rem;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-email-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  transform-origin: center;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .contact-email-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .contact-email-link:hover::after {
+    background: #FFFFFF;
+    transform: scaleX(1.03) scaleY(1.4);
+  }
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.2rem;
+  padding: 0.35rem 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .contact-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+.contact-copy-btn.is-copied {
+  background: #FFFFFF;
+  color: #FF7F66;
+  border-color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(48, 34, 31, 0.2);
+  animation: copySuccessPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes copySuccessPop {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Three Pill Contact & Social Buttons */
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-block-start: 2.1rem;
+  inline-size: 100%;
+}
+
+.contact-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 3.15rem;
+  padding: 0.78rem 1.55rem;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-cta-btn--solid {
+  background: #FFFFFF;
+  color: #FF7F66;
+  border-color: #FFFFFF;
+}
+
+.contact-cta-btn--outline {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.contact-btn-arrow,
+.contact-btn-icon {
+  flex-shrink: 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .contact-cta-btn:hover {
+    transform: translateY(-3.5px) scale(1.03);
+    box-shadow: 0 14px 28px -8px rgba(48, 34, 31, 0.22);
+  }
+
+  .contact-cta-btn--outline:hover {
+    background: #FFFFFF;
+    color: #FF7F66;
+    border-color: #FFFFFF;
+  }
+
+  .contact-cta-btn:hover .contact-btn-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .contact-cta-btn:hover .contact-btn-icon {
+    transform: translateY(-1px);
+  }
+}
+
+.contact-coral-card :where(a, button):focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+/* Minimal Footer */
+.site-footer {
+  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+  padding-inline: 0.25rem;
+}
+
+.footer-copyright,
+.back-to-top-btn {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #7A635D;
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-block-size: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  transition: color 0.22s ease;
+}
+
+.back-to-top-arrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .back-to-top-btn:hover {
+    color: var(--ink);
+  }
+
+  .back-to-top-btn:hover .back-to-top-arrow {
+    transform: translateY(-3px);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .say-hi-anchor {
+    inset-block-start: 1.35rem;
+    inset-inline-end: 1.65rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-coral-card {
+    border-radius: 30px;
+    padding: 2.75rem 1.35rem;
+  }
+
+  .contact-heading {
+    font-size: clamp(2.35rem, 8.5vw, 3rem);
+  }
+
+  .say-hi-anchor {
+    inset-block-start: 1.1rem;
+    inset-inline-end: 1.15rem;
+  }
+
+  .say-hi-bubble {
+    font-size: 1.35rem;
+    padding: 0.34rem 0.95rem 0.4rem;
+  }
+
+  .contact-content {
+    padding-block-start: 2.35rem;
+  }
+
+  .contact-email-row {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-cta-btn {
+    inline-size: min(100%, 17.5rem);
+  }
+
+  .site-footer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say-hi-float,
+  .say-hi-hand {
+    will-change: auto;
+  }
+
+  .say-hi-bubble,
+  .contact-email-link,
+  .contact-email-link::after,
+  .contact-copy-btn,
+  .contact-cta-btn,
+  .contact-btn-arrow,
+  .contact-btn-icon,
+  .back-to-top-btn,
+  .back-to-top-arrow {
+    transition: background-color 0.15s ease, color 0.15s ease;
+    animation: none;
+  }
+
+  .say-hi-bubble:hover {
+    transform: rotate(-8deg);
+  }
+
+  .contact-email-link:hover,
+  .contact-copy-btn:hover,
+  .contact-cta-btn:hover,
+  .contact-cta-btn:hover .contact-btn-arrow,
+  .contact-cta-btn:hover .contact-btn-icon,
+  .back-to-top-btn:hover .back-to-top-arrow {
+    transform: none;
+  }
+}

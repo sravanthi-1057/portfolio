@@ -1,122 +1,94 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useState } from "react";
+import "./App.css";
+import { ScrollProvider } from "./context/ScrollProvider";
+import Preloader from "./components/Preloader";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Journey from "./components/Journey";
+import Skills from "./components/Skills";
+import Achievements from "./components/Achievements";
+import Contact from "./components/Contact";
 
-function App() {
-  const [count, setCount] = useState(0)
+const INTRO_STORAGE_KEY = "sravanthi_portfolio_intro_seen";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function hasSeenIntroInSession() {
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
-export default App
+function SectionSquiggle() {
+  return (
+    <div className="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 260 18" width="220" height="16" fill="none">
+        <path
+          d="M4 9C24 2 44 16 64 9C84 2 104 16 124 9C144 2 164 16 184 9C204 2 224 16 256 9"
+          stroke="#30221F"
+          strokeOpacity="0.24"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function App() {
+  const [showPreloader, setShowPreloader] = useState(
+    () => !hasSeenIntroInSession()
+  );
+  const [heroReady, setHeroReady] = useState(() => hasSeenIntroInSession());
+
+  const handleRevealStart = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
+  const handleIntroFinish = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+    setShowPreloader(false);
+  }, []);
+
+  return (
+    <ScrollProvider locked={showPreloader}>
+      {showPreloader && (
+        <Preloader
+          onRevealStart={handleRevealStart}
+          onFinish={handleIntroFinish}
+        />
+      )}
+
+      <div
+        className="portfolio-shell"
+        inert={showPreloader ? true : undefined}
+        aria-hidden={showPreloader || undefined}
+      >
+        <Navbar />
+        <main>
+          <Hero ready={heroReady} />
+          <SectionSquiggle />
+          <About />
+          <SectionSquiggle />
+          <Projects />
+          <SectionSquiggle />
+          <Journey />
+          <SectionSquiggle />
+          <Skills />
+          <SectionSquiggle />
+          <Achievements />
+          <SectionSquiggle />
+          <Contact />
+        </main>
+      </div>
+    </ScrollProvider>
+  );
+}
+
+export default App;
