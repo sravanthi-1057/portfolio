@@ -1,3 +1,5 @@
+import { certificatesData } from "./certificates";
+
 /**
  * CENTRALIZED PORTFOLIO CONTENT
  * --------------------------------------------------------------------------
@@ -333,68 +335,11 @@ export const portfolioData = {
     ],
   },
 
-  // Achievements & Milestones Section
+  // Certificates & Milestones Section (edit entries in src/data/certificates.js)
   achievements: {
-    eyebrow: "Page 05 • Keepsakes",
-    title: "Certificates, milestones & highlights",
-    subtitle:
-      "Placeholder statistics and sample certificate cards — swap in your real numbers, issuer logos, and verified credential links.",
-    stats: [
-      { id: "stat-1", value: 8, suffix: "+", label: "Sample Projects Built (Placeholder)" },
-      { id: "stat-2", value: 4, suffix: "+", label: "Certificates Earned (Placeholder)" },
-      { id: "stat-3", value: 18, suffix: "", label: "Tools & Skills Explored" },
-      { id: "stat-4", value: 100, suffix: "%", label: "Commitment to Craft" },
-    ],
-    certificates: [
-      {
-        id: "cert-1",
-        title: "Frontend Development Certificate (Placeholder)",
-        issuer: "Issuing Organization Name",
-        issuerCode: "ORG",
-        date: "Month Year",
-        summary:
-          "Replace with your real certificate title, issuer, completion date, and optional credential link.",
-        credentialUrl: "",
-        imageUrl: null,
-        sealColor: "#FF8066",
-      },
-      {
-        id: "cert-2",
-        title: "UI/UX & Responsive Web Design (Placeholder)",
-        issuer: "Design Institute / Platform",
-        issuerCode: "UX",
-        date: "Month Year",
-        summary:
-          "Add details about layout systems, accessibility practices, or capstone design projects.",
-        credentialUrl: "",
-        imageUrl: null,
-        sealColor: "#FCE7B2",
-      },
-      {
-        id: "cert-3",
-        title: "JavaScript Algorithms & Data Structures (Placeholder)",
-        issuer: "Course Provider Name",
-        issuerCode: "JS",
-        date: "Month Year",
-        summary:
-          "Showcase coding challenges, problem-solving milestones, or technical certifications you earned.",
-        credentialUrl: "",
-        imageUrl: null,
-        sealColor: "#DCF3E6",
-      },
-      {
-        id: "cert-4",
-        title: "Hackathon Finalist / Award (Placeholder)",
-        issuer: "Community Event / Organizer",
-        issuerCode: "★",
-        date: "Month Year",
-        summary:
-          "Highlight a team award, scholarship, dean's recognition, or community spotlight here.",
-        credentialUrl: "",
-        imageUrl: null,
-        sealColor: "#DFF0FC",
-      },
-    ],
+    badge: "Milestones",
+    title: "Certificates",
+    certificates: certificatesData,
   },
 
   // Contact Section
